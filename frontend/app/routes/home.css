@@ -1,0 +1,59 @@
+.home {
+    --accent: #8e0045;
+    --ink: black;
+    --ink-muted: gray;
+    font-family: archivo;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10vh 16px;
+    box-sizing: border-box;
+}
+.homeHint {
+    color: var(--ink-muted);
+}
+.homeGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 160px;
+    row-gap: 72px;
+}
+.statCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+.statLabel {
+    color: var(--accent);
+    font-size: 1rem;
+}
+.statValue {
+    color: var(--ink);
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.statValueText {
+    font-size: 2rem;
+    min-height: 3.3rem;
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+}
+.statUnit {
+    font-size: 1.2rem;
+    margin-left: 4px;
+    color: var(--ink-muted);
+}
+@media (prefers-color-scheme: dark) {
+    .home {
+        --accent: #ff3898;
+        --ink: white;
+        --ink-muted: #9a9a9a;
+    }
+}

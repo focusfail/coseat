@@ -2,7 +2,7 @@ import { useNavigate, useParams } from "react-router";
 import './index.css'
 import { Fault } from "./Fault";
 import 'material-icons/iconfont/material-icons.css';
-import {Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis}from 'recharts';
+import {Line, LineChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis}from 'recharts';
 import { timeDuration } from "../../utils/timeDuration";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { DeleteConfirmationModal } from "./DeleteModal";
@@ -128,6 +128,7 @@ export default function Index({loaderData}: Route.ComponentProps) {
     return next;
   });
   const chartData = useMemo(() => !flightData ? [] : flightData.timestamps.map((timestamp: string, index: number) => ({
+      idx: index,
       timestamp,
       power: flightData.engine_0.power[index],
       rpm: flightData.engine_0.rpm[index] / 100,
@@ -173,9 +174,8 @@ export default function Index({loaderData}: Route.ComponentProps) {
     }
   });
 
-  const anomalyTimestamps: string[] = chartData
-    .filter(({anomalyScore}: {anomalyScore: number}) => anomalyScore >= anomalyThreshold)
-    .map(({timestamp}: {timestamp: string}) => timestamp);
+  const lastIndex = Math.max(chartData.length - 1, 0);
+  const timeLabel = (i: number) => chartData[i]?.timestamp ?? "";
 
   const handleDeleteClick = (id: string) => {
     setIsDeleteConfirmOpen(true);
@@ -284,40 +284,43 @@ export default function Index({loaderData}: Route.ComponentProps) {
             Triebwerk
           </span>
           <SeriesToggles series={ENGINE_SERIES} colors={seriesColors} hidden={hiddenSeries} onToggle={toggleSeries} />
-          <ResponsiveContainer width="100%" height={350}>
+          <div className="chartBox"><ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData}>
-            <XAxis dataKey="timestamp" hide />
+            <XAxis dataKey="idx" type="number" domain={[0, lastIndex]} hide />
+            {faultRanges.map((r) => (
+              <ReferenceArea
+                key={r.start}
+                x1={Math.max(r.start - 0.5, 0)}
+                x2={Math.min(r.end + 0.5, lastIndex)}
+                fill="#ff3898"
+                fillOpacity={0.35}
+                stroke="#ff3898"
+                strokeOpacity={0.8}
+              />
+            ))}
             {ENGINE_SERIES.map((l, i) => (
               <Line key={l.key} type="monotone" dataKey={flightData.kind === "csv" ? (CSV_ENGINE_KEY[l.key] ?? l.key) : l.key} name={l.name} hide={hiddenSeries.has(l.key)} stroke={seriesColors[i]} strokeWidth={2} dot={false} isAnimationActive={false} />
             ))}
-            {anomalyTimestamps.map(timestamp => (
-              <ReferenceLine
-                key={timestamp}
-                x={timestamp}
-                stroke="#ff3898"
-                strokeWidth={4}
-              />
-            ))}
             <YAxis/>
-            <Tooltip/>
+            <Tooltip labelFormatter={(label) => timeLabel(Number(label))}/>
           </LineChart>
-          </ResponsiveContainer>
+          </ResponsiveContainer></div>
         </div>
         <div className="chartDiv">
           <span className="chartTitle">
             Flugparameter
           </span>
           <SeriesToggles series={FLIGHT_SERIES} colors={seriesColors} hidden={hiddenSeries} onToggle={toggleSeries} />
-          <ResponsiveContainer width="100%" height={350}>
+          <div className="chartBox"><ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData}>
-            <XAxis dataKey="timestamp" hide />
+            <XAxis dataKey="idx" type="number" domain={[0, lastIndex]} hide />
             {FLIGHT_SERIES.map((l, i) => (
               <Line key={l.key} type="monotone" dataKey={l.key} name={l.name} hide={hiddenSeries.has(l.key)} stroke={seriesColors[i]} strokeWidth={2} dot={false} isAnimationActive={false} />
             ))}
             <YAxis/>
-            <Tooltip/>
+            <Tooltip labelFormatter={(label) => timeLabel(Number(label))}/>
           </LineChart>
-          </ResponsiveContainer>
+          </ResponsiveContainer></div>
         </div>
       </div>
       </div>

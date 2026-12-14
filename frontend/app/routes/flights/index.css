@@ -5,30 +5,13 @@
 }
 .flightList {
     display: grid;
-    grid-template-columns: 98vw;
-    grid-template-rows: 1fr 1fr;
-    width: 90;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    width: 100%;
+    max-width: 1480px;
     margin: 0 auto;
-    padding-top: 2.5vh;
+    padding: 2.5vh 16px 24px;
+    box-sizing: border-box;
     font-family: archivo;
     cursor: pointer;
     gap: 20px;
-}
-@media screen and (min-width: 710px){
-    .flightList {
-        grid-template-columns: 40vmax 40vmax;
-        grid-template-rows: 1fr 1fr;
-    }
-}
-@media screen and (min-width: 850px) and (orientation: landscape) {
-    .flightList {
-        grid-template-columns: 30vmax 30vmax 30vmax;
-        grid-template-rows: 1fr 1fr;
-    }
-}
-@media screen and (min-width: 1200px) and (orientation: landscape) {
-    .flightList {
-        grid-template-columns: 23vmax 23vmax 23vmax 23vmax;
-        grid-template-rows: 1fr 1fr;
-    }
 }

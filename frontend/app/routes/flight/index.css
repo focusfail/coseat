@@ -72,6 +72,9 @@
     padding-top: 2.5rem;
     padding-right: 2vw;
 }
+.chartBox {
+    height: 350px;
+}
 .faultList {
     max-height: 45vh;
     overflow-y: auto;
@@ -205,9 +208,19 @@
     font-size: 2.2vmin;
 }
 @media (max-width: 768px) {
+    .chartBox {
+        height: 220px;
+    }
+    .kindDiv {
+        font-size: 0.85rem;
+        height: auto;
+        padding: 5px 12px;
+    }
     .chartContainer {
         grid-template-columns: 1fr !important;
         width: 100%;
+        padding: 0 16px;
+        box-sizing: border-box;
     }
     .chartDiv {
         padding-left: 0px;
@@ -247,12 +260,13 @@
     .fileNameRow {
         gap: 0.5rem;
         min-width: 0;
-        align-items: flex-start;
+        align-items: center;
         box-sizing: border-box;
     }
     .fileNameTitle {
         min-width: 0;
         font-size: 4.5vmin;
+        line-height: 1.2;
         overflow-wrap: anywhere;
     }
     .material-icons {
@@ -262,7 +276,7 @@
 @media (max-width: 480px) {
     .flightTitleDiv {
         gap: 10px;
-        padding: 6px;
+        padding: 6px 0;
         font-size: 8vmin;
     }
     .propertyTitle,

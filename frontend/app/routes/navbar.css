@@ -12,7 +12,7 @@ body {
   height: max-content;
   padding-bottom: 2vh;
   backdrop-filter: blur(10px);
-  width: 100vw;
+  width: 100%;
   position: sticky;
   z-index: 100;
 }
@@ -41,6 +41,24 @@ body {
   border-bottom: none !important;
   outline: none !important;
   -webkit-text-decoration-color: transparent !important;
+}
+@media (max-width: 768px) {
+  .header {
+    padding-top: 6px;
+    padding-bottom: 10px;
+  }
+  .header > .headerElements {
+    gap: 22px;
+  }
+  .logo {
+    width: 34vw;
+    margin-left: 16px;
+  }
+  .headerLabel {
+    font-size: 1.05rem;
+    position: relative;
+    top: -3px;
+  }
 }
 @media (prefers-color-scheme: dark) {
   .header {
